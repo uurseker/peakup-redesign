@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizden Haberler - PEAKUP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #FF5500;
+            --primary-blue: #252363;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --green: #10B981;
+            --indigo: #6366F1;
+            --purple: #8B5CF6;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--gray-600);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            z-index: 1000;
+            transition: box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            height: 50px;
+        }
+
+        .nav-logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-link.active {
+            color: var(--primary-orange);
+            border-bottom: 2px solid var(--primary-orange);
+            padding-bottom: 6px;
+        }
+
+        .nav-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 12px 0;
+            margin-top: 8px;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item:hover .nav-dropdown {
+            display: block;
+        }
+
+        .nav-dropdown a {
+            display: block;
+            padding: 10px 16px;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 13px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-dropdown a:hover {
+            background-color: var(--gray-100);
+            color: var(--primary-orange);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--gray-600);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #0f0d2e 0%, var(--primary-blue) 40%, #3d3a7a 70%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 80px 48px 40px;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .breadcrumb a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 0.8;
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .hero-divider {
+            width: 40px;
+            height: 3px;
+            background: var(--primary-orange);
+            border-radius: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            margin-bottom: 0;
+            opacity: 0.65;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-orange);
+            margin: 0 auto;
+        }
+
+        /* Category Filter */
+        .category-filter {
+            position: sticky;
+            top: 70px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 16px 48px;
+            z-index: 900;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .filter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .filter-pill {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 24px;
+            background-color: var(--gray-100);
+            color: var(--gray-600);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .filter-pill:hover {
+            background-color: var(--gray-200);
+        }
+
+        .filter-pill.active {
+            background-color: var(--primary-orange);
+            color: var(--white);
+        }
+
+        .filter-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .filter-container::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        .filter-container::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 2px;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 48px;
+        }
+
+        /* Featured News */
+        .featured-news {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 64px;
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .featured-image {
+            background-color: var(--gray-100);
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--gray-200);
+        }
+
+        .featured-content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            width: fit-content;
+        }
+
+        .featured-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .featured-excerpt {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-bottom: 24px;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 16px;
+        }
+
+        .featured-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: gap 0.3s ease;
+        }
+
+        .featured-link:hover {
+            gap: 12px;
+        }
+
+        .featured-link::after {
+            content: '→';
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .news-card {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-card-image {
+            background-color: var(--gray-100);
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: var(--gray-200);
+        }
+
+        .news-card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            width: fit-content;
+            color: var(--white);
+        }
+
+        .badge-sirket {
+            background-color: var(--primary-orange);
+        }
+
+        .badge-odul {
+            background-color: var(--green);
+        }
+
+        .badge-sertifika {
+            background-color: var(--indigo);
+        }
+
+        .badge-basari {
+            background-color: var(--purple);
+        }
+
+        .news-card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .news-card-excerpt {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-bottom: 16px;
+            line-height: 1.5;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            flex-grow: 1;
+        }
+
+        .news-card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gray-500);
+            border-top: 1px solid var(--gray-200);
+            padding-top: 12px;
+        }
+
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .load-more-btn {
+            padding: 12px 32px;
+            border: 2px solid var(--primary-orange);
+            background-color: var(--white);
+            color: var(--primary-orange);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .load-more-btn:hover {
+            background-color: var(--primary-orange);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 48px;
+            margin-top: 64px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 48px;
+            gap: 32px;
+        }
+
+        .footer-logo {
+            height: 40px;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-orange);
+        }
+
+        .footer-cols-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-col h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-policies {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-policies a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-policies a:hover {
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 24px;
+            }
+
+            nav {
+                height: 56px;
+            }
+
+            .hero {
+                margin-top: 56px;
+                padding: 36px 16px 20px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .category-filter {
+                top: 56px;
+                padding: 12px 24px;
+            }
+
+            .main-container {
+                padding: 32px 24px;
+            }
+
+            .featured-news {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .featured-title {
+                font-size: 22px;
+            }
+
+            .featured-content {
+                padding: 24px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .news-card-title {
+                font-size: 15px;
+            }
+
+            .footer-cols-row {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-header {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 16px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 28px 16px 16px;
+            }
+
+            .main-container {
+                padding: 24px 16px;
+            }
+
+            .featured-title {
+                font-size: 18px;
+            }
+
+            .featured-content {
+                padding: 16px;
+            }
+
+            .news-card-title {
+                font-size: 14px;
+            }
+
+            .news-card-excerpt {
+                font-size: 12px;
+            }
+
+            .footer {
+                padding: 32px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="data:image/png;base64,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" alt="PEAKUP">
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">ÇÖZÜMLER</a>
+                    <div class="nav-dropdown">
+                        <a href="#">Cloud Solutions</a>
+                        <a href="#">Cybersecurity</a>
+                        <a href="#">AI & Analytics</a>
+                        <a href="#">Digital Transformation</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">KURUMSAL</a>
+                    <div class="nav-dropdown">
+                        <a href="#">Hakkımızda</a>
+                        <a href="#">Ekibimiz</a>
+                        <a href="#">Kariyer</a>
+                        <a href="#">Ortaklıklarımız</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">BİZDEN HABERLER</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">İLETİŞİM</a>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="breadcrumb">
+                <a href="#">Ana Sayfa</a>
+                <span>></span>
+                <span>Bizden Haberler</span>
+            </div>
+            <h1>Bizden Haberler</h1>
+            <div class="hero-divider"></div>
+            <p>PEAKUP dünyasından en güncel gelişmeler, başarılar ve etkinlikler</p>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+        <div class="filter-container">
+            <button class="filter-pill active" data-filter="tumlu">Tümü</button>
+            <button class="filter-pill" data-filter="sirket">Şirket Haberleri</button>
+            <button class="filter-pill" data-filter="odul">Ödüller</button>
+            <button class="filter-pill" data-filter="sertifika">Sertifikalar</button>
+            <button class="filter-pill" data-filter="basari">Başarı Hikayeleri</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Featured News -->
+        <div class="featured-news" data-category="sirket">
+            <div class="featured-image">📰</div>
+            <div class="featured-content">
+                <div class="category-badge">Şirket Haberleri</div>
+                <h2 class="featured-title">PEAKUP, Türkiye'de İlk ve Tek Microsoft Frontier Partner Oldu</h2>
+                <p class="featured-excerpt">PEAKUP, Microsoft tarafından Türkiye'de ilk ve tek Frontier Partner olarak seçildi. Bu prestijli unvan, PEAKUP'ın yapay zeka alanındaki öncü konumunu ve teknolojik yetkinliğini kanıtlamaktadır.</p>
+                <div class="featured-meta">
+                    <span>3 Şubat 2026</span>
+                    <span>Misra Göz</span>
+                </div>
+                <a href="haber-detay.html?id=1" class="featured-link">Devamını Oku</a>
+            </div>
+        </div>
+
+        <!-- News Grid -->
+        <div class="news-grid">
+            <!-- Card 1 -->
+            <div class="news-card" data-category="odul">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-odul">Ödüller</span>
+                    <h3 class="news-card-title">PEAKUP, Inc. Türkiye 100 Listesinde Bu Yıl da Yerini Aldı</h3>
+                    <p class="news-card-excerpt">PEAKUP, başarılı yönetimi ve istikrarlı büyümesiyle Türkiye 100 listesinde bu yıl da yerini almayı başardı.</p>
+                    <div class="news-card-meta">
+                        <span>19 Şubat 2026</span>
+                        <span>5 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="news-card" data-category="sirket">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-sirket">Şirket Haberleri</span>
+                    <h3 class="news-card-title">PEAKUP CEO'su Ahmet Toprakçı Start Up'a Konuştu</h3>
+                    <p class="news-card-excerpt">PEAKUP'ın CEO'su Ahmet Toprakçı, teknoloji sektöründeki gelişmeler ve PEAKUP'ın vizyon hakkında önemli açıklamalar yaptı.</p>
+                    <div class="news-card-meta">
+                        <span>19 Şubat 2026</span>
+                        <span>6 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="news-card" data-category="sirket">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-sirket">Şirket Haberleri</span>
+                    <h3 class="news-card-title">FY26'ya Güçlü Bir Başlangıç: LNCH Etkinliğimizle Geleceğe Hazırız</h3>
+                    <p class="news-card-excerpt">PEAKUP, FY26 yılına güçlü bir başlangıç yaparak, LNCH etkinliğinde geleceğin teknolojilerini tanıttı.</p>
+                    <div class="news-card-meta">
+                        <span>1 Ekim 2025</span>
+                        <span>7 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="news-card" data-category="sirket">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-sirket">Şirket Haberleri</span>
+                    <h3 class="news-card-title">İş Dünyasında İnsan Hakları için Güçlü Bir Adım</h3>
+                    <p class="news-card-excerpt">PEAKUP, iş dünyasında insan hakları konusunda kendi taahhütlerini belirleyerek, sorumlu işletmecilik ilkelerine uyum sağladı.</p>
+                    <div class="news-card-meta">
+                        <span>16 Eylül 2025</span>
+                        <span>4 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="news-card" data-category="sirket">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-sirket">Şirket Haberleri</span>
+                    <h3 class="news-card-title">PEAKUP'ta Üst Düzey Atama: Tansu Tüyel</h3>
+                    <p class="news-card-excerpt">PEAKUP, önemli bir üst düzey atama yaparak, Tansu Tüyel'i yönetim ekibine dahil etti.</p>
+                    <div class="news-card-meta">
+                        <span>10 Eylül 2025</span>
+                        <span>3 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="news-card" data-category="odul">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-odul">Ödüller</span>
+                    <h3 class="news-card-title">Turkishtime AR-GE 500 Listesi'nde Yükselişimizi Sürdürüyoruz</h3>
+                    <p class="news-card-excerpt">PEAKUP, Turkishtime AR-GE 500 listesinde yükselişini sürdürerek, ar-ge alanında öncü konumunu pekiştirdi.</p>
+                    <div class="news-card-meta">
+                        <span>2 Eylül 2025</span>
+                        <span>4 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="news-card" data-category="odul">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-odul">Ödüller</span>
+                    <h3 class="news-card-title">PEAKUP, Bilişim 500'de 4. Sırada!</h3>
+                    <p class="news-card-excerpt">PEAKUP, Bilişim 500 listesinde 4. sıraya yükselerek, Türkiye'nin en hızlı büyüyen bilişim şirketleri arasında yer aldı.</p>
+                    <div class="news-card-meta">
+                        <span>13 Ağustos 2025</span>
+                        <span>5 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="news-card" data-category="sertifika">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-sertifika">Sertifikalar</span>
+                    <h3 class="news-card-title">ISO 9001:2015 Kalite Sertifikasını Almaya Hak Kazandık</h3>
+                    <p class="news-card-excerpt">PEAKUP, uluslararası kalite yönetim standartlarına uyum sağlayarak, ISO 9001:2015 sertifikasını almaya hak kazandı.</p>
+                    <div class="news-card-meta">
+                        <span>31 Temmuz 2025</span>
+                        <span>3 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="news-card" data-category="basari">
+                <div class="news-card-image">📰</div>
+                <div class="news-card-content">
+                    <span class="news-card-badge badge-basari">Başarı Hikayeleri</span>
+                    <h3 class="news-card-title">Şeker Factoring ile PassGate: Verimlilik ve Güvenlikte Yeni Bir Dönem</h3>
+                    <p class="news-card-excerpt">PEAKUP'ın PassGate çözümü, Şeker Factoring'in operasyonel verimliliğini artırıp, güvenlik standartlarını yükseltti.</p>
+                    <div class="news-card-meta">
+                        <span>27 Şubat 2025</span>
+                        <span>8 dk okuma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="load-more-container">
+            <button class="load-more-btn">Daha Fazla Haber</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-header">
+                <div>
+                    <div class="footer-logo">
+                        <img src="data:image/png;base64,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" alt="PEAKUP">
+                    </div>
+                    <div class="social-links">
+                        <a href="#" title="LinkedIn">in</a>
+                        <a href="#" title="X">X</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="YouTube">▶</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-cols-row">
+                <div class="footer-col">
+                    <h3>Çözümler</h3>
+                    <ul>
+                        <li><a href="#">Cloud Solutions</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                        <li><a href="#">AI & Analytics</a></li>
+                        <li><a href="#">Digital Transformation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Kurumsal</h3>
+                    <ul>
+                        <li><a href="#">Hakkımızda</a></li>
+                        <li><a href="#">Ekibimiz</a></li>
+                        <li><a href="#">Kariyer</a></li>
+                        <li><a href="#">Ortaklıklarımız</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>İletişim</h3>
+                    <ul>
+                        <li><a href="#">E-posta</a></li>
+                        <li><a href="#">Telefon</a></li>
+                        <li><a href="#">Adres</a></li>
+                        <li><a href="#">Form</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-policies">
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Kullanım Şartları</a>
+                    <a href="#">Çerez Politikası</a>
+                </div>
+                <div>© 2026 PEAKUP Bilgi Teknolojileri</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll shadow
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 0) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Category filter functionality
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const newsCards = document.querySelectorAll('.news-card');
+        const featuredNews = document.querySelector('.featured-news');
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                // Update active state
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+
+                const filterValue = pill.getAttribute('data-filter');
+
+                // Show/hide cards
+                newsCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (filterValue === 'tumlu' || cardCategory === filterValue) {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+
+                // Show/hide featured news
+                const featuredCategory = featuredNews.getAttribute('data-category');
+                if (filterValue === 'tumlu' || featuredCategory === filterValue) {
+                    featuredNews.style.display = 'grid';
+                    setTimeout(() => {
+                        featuredNews.style.opacity = '1';
+                    }, 10);
+                } else {
+                    featuredNews.style.opacity = '0';
+                    setTimeout(() => {
+                        featuredNews.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+
+        // Add transition to cards
+        const allCards = [featuredNews, ...newsCards];
+        allCards.forEach(card => {
+            card.style.transition = 'opacity 0.3s ease';
+        });
+
+        // Card click functionality
+        newsCards.forEach(card => {
+            card.addEventListener('click', () => {
+                window.location.href = 'haber-detay.html';
+            });
+        });
+
+        featuredNews.addEventListener('click', (e) => {
+            if (!e.target.closest('.featured-link')) {
+                window.location.href = 'haber-detay.html?id=1';
+            }
+        });
+
+        // Load More button
+        const loadMoreBtn = document.querySelector('.load-more-btn');
+        loadMoreBtn.addEventListener('click', () => {
+            alert('Daha fazla haber yükleniyor...');
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>

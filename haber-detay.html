@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEAKUP, Türkiye'de İlk ve Tek Microsoft Frontier Partner Oldu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #FF5500;
+            --dark-blue: #252363;
+            --light-gray: #F8F9FA;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-400: #9CA3AF;
+            --gray-700: #374151;
+            --white: #FFFFFF;
+            --text-dark: #1F2937;
+            --border-color: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-orange);
+            border-bottom: 2px solid var(--primary-orange);
+            padding-bottom: 8px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--dark-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f0d2e 0%, var(--dark-blue) 40%, #3d3a7a 70%, var(--dark-blue) 100%);
+            color: var(--white);
+            padding: 40px 0 24px;
+            margin-top: 70px;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 16px;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* Article Header */
+        .article-header {
+            background: var(--white);
+            padding: 48px 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .article-header-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .article-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            line-height: 1.3;
+            margin-bottom: 24px;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .author-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .meta-item {
+            font-size: 14px;
+            color: var(--gray-700);
+        }
+
+        .meta-item.author {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .meta-divider {
+            color: var(--border-color);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        .share-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--gray-100);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--gray-700);
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .share-btn:hover {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            border-color: var(--primary-orange);
+        }
+
+        /* Featured Image */
+        .featured-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: var(--gray-100);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 48px;
+            color: var(--gray-400);
+            font-size: 48px;
+        }
+
+        /* Article Content */
+        .article-content {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .article-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        .article-content h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+        }
+
+        .article-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .highlight-block {
+            border-left: 4px solid var(--primary-orange);
+            background-color: var(--light-gray);
+            padding: 20px 24px;
+            margin: 32px 0;
+            border-radius: 4px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-style: italic;
+        }
+
+        .stats-block {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--light-gray);
+            padding: 32px 24px;
+            border-radius: 8px;
+            margin: 40px 0;
+            gap: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-orange);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        /* Tags */
+        .article-tags {
+            max-width: 720px;
+            margin: 48px auto 0;
+            padding: 48px 32px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .tags-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--gray-100);
+            color: var(--text-dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .tag:hover {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            border-color: var(--primary-orange);
+        }
+
+        /* Related News */
+        .related-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 64px 32px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 32px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            border-color: var(--primary-orange);
+            box-shadow: 0 4px 16px rgba(255, 85, 0, 0.1);
+        }
+
+        .news-card-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-400);
+            font-size: 40px;
+        }
+
+        .news-card-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card-category {
+            font-size: 11px;
+            color: var(--primary-orange);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .news-card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .news-card-date {
+            font-size: 12px;
+            color: var(--gray-700);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 48px 32px;
+            margin-top: 64px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            gap: 48px;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo-section {
+            flex: 0 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-orange);
+        }
+
+        .footer-cols-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            flex: 1;
+        }
+
+        .footer-col h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-orange);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-policies {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-policies a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-policies a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-cols-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                height: 60px;
+            }
+
+            .hero {
+                margin-top: 60px;
+                padding: 24px 0 16px;
+            }
+
+            .hero-container {
+                padding: 0 16px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .article-header {
+                padding: 32px 16px;
+            }
+
+            .article-content {
+                padding: 0 16px;
+            }
+
+            .article-title {
+                font-size: 24px;
+            }
+
+            .article-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .share-buttons {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .article-tags {
+                padding: 32px 16px 0;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .related-section {
+                padding: 48px 16px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            .footer-cols-row {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-policies {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 16px;
+            }
+
+            .article-header {
+                padding: 24px 16px;
+            }
+
+            .article-title {
+                font-size: 20px;
+            }
+
+            .article-content p {
+                font-size: 15px;
+            }
+
+            .article-content h2 {
+                font-size: 20px;
+            }
+
+            .stats-block {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero-container {
+                padding: 0 16px;
+            }
+
+            footer {
+                padding: 32px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <img src="data:image/png;base64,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" alt="PEAKUP">
+                PEAKUP
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Ana Sayfa</a></li>
+                <li><a href="/about">Hakkımızda</a></li>
+                <li><a href="/services">Hizmetler</a></li>
+                <li><a href="/blog" class="active">BİZDEN HABERLER</a></li>
+                <li><a href="/contact">İletişim</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="breadcrumb">
+                    <a href="/">Ana Sayfa</a> / <a href="/blog">Bizden Haberler</a> / Haber Detay
+                </div>
+            </div>
+        </section>
+
+        <!-- Article Header -->
+        <section class="article-header">
+            <div class="article-header-container">
+                <span class="category-badge">Şirket Haberleri</span>
+                <h1 class="article-title">PEAKUP, Türkiye'de İlk ve Tek Microsoft Frontier Partner Oldu</h1>
+                
+                <div class="article-meta">
+                    <div class="author-avatar">👤</div>
+                    <span class="meta-item author">Misra Göz</span>
+                    <span class="meta-divider">•</span>
+                    <span class="meta-item">3 Şubat 2026</span>
+                    <span class="meta-divider">•</span>
+                    <span class="meta-item">5 dk okuma</span>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn" title="LinkedIn'de Paylaş">in</a>
+                        <a href="#" class="share-btn" title="X'de Paylaş">𝕏</a>
+                        <a href="#" class="share-btn" title="Bağlantıyı Kopyala">🔗</a>
+                    </div>
+                </div>
+
+                <div class="featured-image">📷</div>
+            </div>
+        </section>
+
+        <!-- Article Content -->
+        <section class="article-content">
+            <p>PEAKUP, Microsoft'un küresel iş ortağı ağında en üst düzey iş birliği seviyesini temsil eden Frontier Partner statüsüne ulaşarak Türkiye'de bu unvanı taşıyan ilk ve tek kuruluş oldu. Bu başarı, şirketin dijital dönüşüm alanındaki öncü rolünü ve teknolojik liderliğini dünya sahnesinde tanıyan önemli bir dönüm noktasıdır.</p>
+
+            <h2>Microsoft Frontier Partner Nedir?</h2>
+            
+            <p>Frontier Partner programı, Microsoft'un küresel iş ortağı ekosisteminde en yüksek iş birliği seviyesini temsil eder. Bu statüye ulaşmak yalnızca teknik yetkinlikle değil, ölçeklenebilir pazar etkisi yaratma, müşteri dönüşüm yolculuklarında stratejik rehberlik sağlama ve teknoloji ekosisteminde referans noktası olma kapasitesiyle mümkündür.</p>
+
+            <div class="highlight-block">
+                "Frontier Partner statüsü, sadece bir unvan değil, Microsoft ekosisteminde başarı ve inovasyonun en üst seviyesine ulaştığınızı kanıtlayan bir sertifikasyondur."
+            </div>
+
+            <p>Bu program çerçevesinde, Microsoft tarafından seçilen iş ortakları dünya çapında muhasebe, danışmanlık ve teknik uzmanlık alanlarında sertifikasyona sahip olmuştur. PEAKUP, bu katı standartları karşılayarak Türkiye'deki yazılım ve teknoloji sektöründe bir ilki gerçekleştirmiştir.</p>
+
+            <h2>Şirket Geçmişi ve Etki Alanı</h2>
+
+            <p>Bu tanınırlık, PEAKUP'ın 14+ yıllık kurumsal dijital dönüşüm destekleme sürecindeki tutarlı ve disiplinli yaklaşımını yansıtır. Şirket, yapay zeka, bulut bilişim ve modern iş uygulamaları konusunda uzmanlaşarak 1.000'den fazla kuruluşa ve 1 milyonun üzerinde kullanıcıya uçtan uca çözümler sunmuştur.</p>
+
+            <div class="stats-block">
+                <div class="stat-item">
+                    <div class="stat-value">1.000+</div>
+                    <div class="stat-label">Kuruluş</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1M+</div>
+                    <div class="stat-label">Kullanıcı</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">14+</div>
+                    <div class="stat-label">Yıl Deneyim</div>
+                </div>
+            </div>
+
+            <p>PEAKUP'ın müşteri portföyü kamu kurumlarından özel sektöre, finans hizmetlerinden sağlık kuruluşlarına kadar çeşitli sektörleri kapsamaktadır. Her proje, şirketin müşteri odaklılığı ve teknolojik üstünlüğünün birer örneğidir.</p>
+
+            <h2>Stratejik Önemi</h2>
+
+            <p>Bu unvan önemli bir sorumluluk taşır. Tamamlanan projelerin ötesinde, PEAKUP sektör dönüşüm yönünü belirleme, en iyi uygulamaların benimsenmesini teşvik etme ve ekosistem standartlarını yükseltme sorumluluğunu üstlenir.</p>
+
+            <p>Frontier Partner olarak PEAKUP, Microsoft'un yeni teknoloji ve ürünlerinin Türkiye pazarına erken giriş sağlamada ve bu teknolojilerin en etkili şekilde uygulanmasında rol oynayacaktır. Aynı zamanda, Türkiye'deki diğer kuruluşların dijital dönüşüm yolculuklarına rehberlik ederek, ülkenin genel teknoloji seviyesinin yükselmesine katkıda bulunacaktır.</p>
+
+            <p>Bu başarı, PEAKUP ekibinin çalışkan tarafından, müşterilerin güveninden ve Microsoft'un bizlere duyduğu inançtan doğmaktadır. İleriye dönük olarak, PEAKUP bu sorumluluğu üstlenerek, Türkiye'nin dijital geleceğini şekillendirmede aktif rol almaya devam edecektir.</p>
+        </section>
+
+        <!-- Tags -->
+        <section class="article-tags">
+            <div class="tags-label">Etiketler</div>
+            <div class="tags-list">
+                <a href="#" class="tag">Microsoft</a>
+                <a href="#" class="tag">Partner</a>
+                <a href="#" class="tag">Dijital Dönüşüm</a>
+                <a href="#" class="tag">Frontier Partner</a>
+            </div>
+        </section>
+
+        <!-- Related News -->
+        <section class="related-section">
+            <h2 class="section-title">İlgili Haberler</h2>
+            <div class="related-grid">
+                <a href="#" class="news-card">
+                    <div class="news-card-image">📷</div>
+                    <div class="news-card-content">
+                        <div class="news-card-category">Ödüller</div>
+                        <h3 class="news-card-title">PEAKUP, Inc. Türkiye 100 Listesinde</h3>
+                        <div class="news-card-date">19 Şubat 2026</div>
+                    </div>
+                </a>
+
+                <a href="#" class="news-card">
+                    <div class="news-card-image">📷</div>
+                    <div class="news-card-content">
+                        <div class="news-card-category">Şirket Haberleri</div>
+                        <h3 class="news-card-title">PEAKUP CEO'su Ahmet Toprakçı Start Up'a Konuştu</h3>
+                        <div class="news-card-date">19 Şubat 2026</div>
+                    </div>
+                </a>
+
+                <a href="#" class="news-card">
+                    <div class="news-card-image">📷</div>
+                    <div class="news-card-content">
+                        <div class="news-card-category">Sertifikalar</div>
+                        <h3 class="news-card-title">ISO 9001:2015 Kalite Sertifikasını Almaya Hak Kazandık</h3>
+                        <div class="news-card-date">31 Temmuz 2025</div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-logo-section">
+                    <div class="footer-logo">PEAKUP</div>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">▶</a>
+                    </div>
+                </div>
+
+                <div class="footer-cols-row">
+                    <div class="footer-col">
+                        <h3>Ürünler</h3>
+                        <ul>
+                            <li><a href="#">Microsoft Dynamics 365</a></li>
+                            <li><a href="#">Microsoft Power Platform</a></li>
+                            <li><a href="#">Azure Çözümleri</a></li>
+                            <li><a href="#">Yapay Zeka</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Hizmetler</h3>
+                        <ul>
+                            <li><a href="#">Danışmanlık</a></li>
+                            <li><a href="#">Uygulama Geliştirme</a></li>
+                            <li><a href="#">Entegrasyon</a></li>
+                            <li><a href="#">Eğitim & Destek</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Şirket</h3>
+                        <ul>
+                            <li><a href="#">Hakkımızda</a></li>
+                            <li><a href="#">Haberler</a></li>
+                            <li><a href="#">Kariyer</a></li>
+                            <li><a href="#">İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 PEAKUP. Tüm hakları saklıdır.</div>
+                <div class="footer-policies">
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Kullanım Şartları</a>
+                    <a href="#">Çerez Politikası</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Share functionality
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const text = document.querySelector('.article-title').textContent;
+                const url = window.location.href;
+                
+                if (this.title.includes('Bağlantı')) {
+                    navigator.clipboard.writeText(url);
+                    alert('Bağlantı kopyalandı!');
+                }
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
